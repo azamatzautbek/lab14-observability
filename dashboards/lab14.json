@@ -117,9 +117,9 @@
       "type": "logs",
       "title": "Errors in the logs",
       "gridPos": {
-        "x": 6,
+        "x": 12,
         "y": 8,
-        "w": 18,
+        "w": 12,
         "h": 8
       },
       "datasource": {
@@ -138,9 +138,9 @@
       "type": "timeseries",
       "title": "p95 by route",
       "gridPos": {
-        "x": 0,
-        "y": 16,
-        "w": 24,
+        "x": 6,
+        "y": 8,
+        "w": 6,
         "h": 8
       },
       "datasource": {
