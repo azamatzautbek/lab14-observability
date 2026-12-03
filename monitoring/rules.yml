@@ -1,4 +1,4 @@
-groups:
+﻿groups:
   - name: lab14-recording
     rules:
       - record: job:http_requests:rate1m
@@ -20,7 +20,7 @@ groups:
           severity: page
         annotations:
           summary: "lab14-app: a target is down, or there are no targets at all"
-          runbook_url: "https://github.com/<you>/lab14-observability/blob/main/runbooks/app-down.md"
+          runbook_url: "https://github.com/azamatzautbek/lab14-observability/blob/main/runbooks/app-down.md"
 
       - alert: HighErrorRate
         expr: job:http_errors:ratio_rate1m > 0.02 and job:http_requests:rate1m > 0.5
@@ -29,9 +29,9 @@ groups:
           severity: page
         annotations:
           summary: "5xx ratio is {{ $value | humanizePercentage }} (> 2%)"
-          runbook_url: "https://github.com/<you>/lab14-observability/blob/main/runbooks/high-error-rate.md"
+          runbook_url: "https://github.com/azamatzautbek/lab14-observability/blob/main/runbooks/high-error-rate.md"
 
-      # TODO 1: alert HighLatencyP95 — p95 above 0.5 s for 1m, severity ticket
+      # TODO 1: alert HighLatencyP95 вЂ” p95 above 0.5 s for 1m, severity ticket
       - alert: HighLatencyP95
         expr: job:http_request_duration_seconds:p95_1m{job="lab14-app"} > 0.5
         for: 1m
@@ -39,4 +39,4 @@ groups:
           severity: ticket
         annotations:
           summary: "p95 latency is {{ $value | humanizeDuration }} (> 500ms)"
-          runbook_url: "https://github.com/<you>/lab14-observability/blob/main/runbooks/high-latency-p95.md"
+          runbook_url: "https://github.com/azamatzautbek/lab14-observability/blob/main/runbooks/high-latency-p95.md"
